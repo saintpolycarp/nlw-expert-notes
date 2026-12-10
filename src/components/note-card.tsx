@@ -3,24 +3,28 @@ import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { X } from "lucide-react";
 
+export interface Note {
+  id: string;
+  date: Date;
+  content: string;
+}
+
 interface NoteCardProps {
-  note: {
-    id: string;
-    date: Date;
-    content: string;
-  };
+  note: Note;
   onNoteDeleted: (id: string) => void;
 }
 
 export function NoteCard({ note, onNoteDeleted }: NoteCardProps) {
+  const formattedDate = formatDistanceToNow(note.date, {
+    locale: ptBR,
+    addSuffix: true,
+  });
+
   return (
     <Dialog.Root>
       <Dialog.Trigger className="rounded-md text-left flex flex-col bg-slate-800 p-5 gap-3 overflow-hidden relative hover:ring-2 hover:ring-slate-600 focus-visible:ring-2 focus-visible:ring-lime-400 outline-none">
         <span className="text-sm font-medium text-slate-300">
-          {formatDistanceToNow(note.date, {
-            locale: ptBR,
-            addSuffix: true,
-          })}
+          {formattedDate}
         </span>
         <p className="text-sm leading-6 text-slate-400">{note.content}</p>
         <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-black/60 to-black/0 pointer-events-none" />
@@ -32,14 +36,13 @@ export function NoteCard({ note, onNoteDeleted }: NoteCardProps) {
           <Dialog.Close className="absolute right-0 top-0 bg-slate-800 p-1.5 text-slate-400 hover:text-slate-100">
             <X className="size-5" />
           </Dialog.Close>
-          <div className="flex flex-1 flex-col gap-3 p-5">
-            <span className="text-sm font-medium text-slate-300">
-              {formatDistanceToNow(note.date, {
-                locale: ptBR,
-                addSuffix: true,
-              })}
-            </span>
-            <p className="text-sm leading-6 text-slate-400">{note.content}</p>
+          <div className="flex flex-1 flex-col gap-3 p-5 overflow-y-auto">
+            <Dialog.Title className="text-sm font-medium text-slate-300">
+              {formattedDate}
+            </Dialog.Title>
+            <Dialog.Description className="text-sm leading-6 text-slate-400 whitespace-pre-wrap">
+              {note.content}
+            </Dialog.Description>
           </div>
           <button
             type="button"
