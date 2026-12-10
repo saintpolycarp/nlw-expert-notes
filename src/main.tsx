@@ -13,7 +13,6 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           background: "#1e293b",
           color: "#cbd5e1",
         },
-        className: "my-toast",
       }}
     />
   </React.StrictMode>
